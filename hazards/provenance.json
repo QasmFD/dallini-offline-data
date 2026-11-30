@@ -1,18 +1,18 @@
 {
   "asset": "extracted.geojson",
-  "bytes": 1861686,
-  "sha256": "6f2158860248bbd46a93cb34a25c4ed9ee52cf87d0807c435af9cf7bcfb4858b",
+  "bytes": 1862099,
+  "sha256": "82acf19b4895c4785a7de384921a9f46f87c849b2e68d5547908355a4b7ca568",
   "source": "iraq-latest.osm.pbf",
   "source_url": "https://download.geofabrik.de/asia/iraq/index.html",
-  "osm_timestamp": "2026-11-28T21:20:38Z",
-  "source_sha256": "65cd0ecb87337d6cdc6a071c652ec1ab1c44c29ed463a0bc3233bc756c4e0972",
-  "source_md5": "e5a46aec3b96d9f1fad5c75c2eef3c89",
+  "osm_timestamp": "2026-11-29T21:21:19Z",
+  "source_sha256": "f5d4d063518ecd3876446fe41d4e16d76b75cdffa65ecc19ce0ff7377393f7f7",
+  "source_md5": "a7013f6399b22238e9cfef99af390669",
   "published_md5_verified": true,
   "latest_snapshot_verified": true,
-  "verified_at": "2026-11-29T13:36:15+00:00",
+  "verified_at": "2026-11-30T15:49:50+00:00",
   "license": "ODbL-1.0",
   "features_by_kind": {
-    "police_station": 3022,
+    "police_station": 3023,
     "police_checkpoint": 216,
     "speed_bump": 1257,
     "speed_camera": 395
@@ -22,18 +22,18 @@
   "geometry_policy": "Mapped node coordinates; midpoint for linear ways; interior representative point for mapped areas. No fabricated objects or coordinates.",
   "schema": 1,
   "display_snapshot": {
-    "revision": 23,
-    "bytes": 1861802,
-    "sha256": "b5027dc30855f4833ee991d76ad5c24d3668822a0552bda11075a1ac320180d3",
-    "features": 4890,
-    "osm_timestamp": "2026-11-28T21:20:38Z",
-    "source_sha256": "65cd0ecb87337d6cdc6a071c652ec1ab1c44c29ed463a0bc3233bc756c4e0972",
+    "revision": 24,
+    "bytes": 1862215,
+    "sha256": "c23fb3719fd12bf19be06fd4cbcba6f03412abd2aa272e06f12e3a2bd090d1ec",
+    "features": 4891,
+    "osm_timestamp": "2026-11-29T21:21:19Z",
+    "source_sha256": "f5d4d063518ecd3876446fe41d4e16d76b75cdffa65ecc19ce0ff7377393f7f7",
     "features_by_kind": {
-      "police_station": 3022,
+      "police_station": 3023,
       "police_checkpoint": 216,
       "speed_bump": 1257,
       "speed_camera": 395
     }
   },
-  "refreshed_at": "2026-11-29T13:36:15.353265+00:00"
+  "refreshed_at": "2026-11-30T15:49:50.363949+00:00"
 }
