@@ -1,20 +1,20 @@
 {
   "asset": "extracted.geojson",
-  "bytes": 1862099,
-  "sha256": "b18983441e88d92e72ae35b82d96f28e52f449d02446173a3aa22e8ccd9ce39f",
+  "bytes": 1864629,
+  "sha256": "e62c23cdea1c6c693c5b95c05482c2f44fb6ec185f7550a65d60830f61840b33",
   "source": "iraq-latest.osm.pbf",
   "source_url": "https://download.geofabrik.de/asia/iraq/index.html",
-  "osm_timestamp": "2026-12-01T20:58:13Z",
-  "source_sha256": "c221f93fd1ac25c663dcda184dea05cc3f7986dbfcd60fa8957701317e7883b7",
-  "source_md5": "5042806973c07182b129135b468b937e",
+  "osm_timestamp": "2026-12-07T21:21:35Z",
+  "source_sha256": "af47eabd8dc265b2d7d8c1ed195f19734df74cf75eae6ddeb79ff1e23b8d3f79",
+  "source_md5": "bc64af37df3182b6dde80d3db5423473",
   "published_md5_verified": true,
   "latest_snapshot_verified": true,
-  "verified_at": "2026-12-03T04:04:27+00:00",
+  "verified_at": "2026-12-08T15:43:55+00:00",
   "license": "ODbL-1.0",
   "features_by_kind": {
-    "police_station": 3023,
+    "police_station": 3022,
     "police_checkpoint": 216,
-    "speed_bump": 1257,
+    "speed_bump": 1265,
     "speed_camera": 395
   },
   "invalid_geometry": 0,
@@ -22,18 +22,18 @@
   "geometry_policy": "Mapped node coordinates; midpoint for linear ways; interior representative point for mapped areas. No fabricated objects or coordinates.",
   "schema": 1,
   "display_snapshot": {
-    "revision": 26,
-    "bytes": 1862215,
-    "sha256": "bb90b858c311cc507f466c512406d18fbccc7b27f2404f4945a0ca9240615a5a",
-    "features": 4891,
-    "osm_timestamp": "2026-12-01T20:58:13Z",
-    "source_sha256": "c221f93fd1ac25c663dcda184dea05cc3f7986dbfcd60fa8957701317e7883b7",
+    "revision": 27,
+    "bytes": 1864745,
+    "sha256": "26932d2eb43da4d43eee577cb371b8dd472ed118e1ef58c38740a5ae2b60e768",
+    "features": 4898,
+    "osm_timestamp": "2026-12-07T21:21:35Z",
+    "source_sha256": "af47eabd8dc265b2d7d8c1ed195f19734df74cf75eae6ddeb79ff1e23b8d3f79",
     "features_by_kind": {
-      "police_station": 3023,
+      "police_station": 3022,
       "police_checkpoint": 216,
-      "speed_bump": 1257,
+      "speed_bump": 1265,
       "speed_camera": 395
     }
   },
-  "refreshed_at": "2026-12-03T04:04:28.095811+00:00"
+  "refreshed_at": "2026-12-08T15:43:56.152457+00:00"
 }
