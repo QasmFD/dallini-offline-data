@@ -1,15 +1,15 @@
 {
   "asset": "extracted.geojson",
   "bytes": 1864618,
-  "sha256": "d940f77ce92ba954660e6d0e257dbb3bc356900605115ca541ff4591b76b318d",
+  "sha256": "bd9280b60f5ae1ee0bd12db136d479fe7c17bf39dd3f4e05bdbb8f0783207cf5",
   "source": "iraq-latest.osm.pbf",
   "source_url": "https://download.geofabrik.de/asia/iraq/index.html",
-  "osm_timestamp": "2026-12-08T21:21:32Z",
-  "source_sha256": "d995a18ef7afb2b2d0f5fb36f469ffa290918684de1cb987aa83e2053d2bcb0d",
-  "source_md5": "28d436d8bbc0e0e711bd81903555f591",
+  "osm_timestamp": "2026-12-09T21:20:55Z",
+  "source_sha256": "805bba8df93ca4d59227997b48c2439a2f0e10622ea511a7e53f7985237faaa3",
+  "source_md5": "521558def0669245ff7d9cf052cc45b4",
   "published_md5_verified": true,
   "latest_snapshot_verified": true,
-  "verified_at": "2026-12-09T18:07:26+00:00",
+  "verified_at": "2026-12-10T19:56:15+00:00",
   "license": "ODbL-1.0",
   "features_by_kind": {
     "police_station": 3022,
@@ -22,12 +22,12 @@
   "geometry_policy": "Mapped node coordinates; midpoint for linear ways; interior representative point for mapped areas. No fabricated objects or coordinates.",
   "schema": 1,
   "display_snapshot": {
-    "revision": 28,
+    "revision": 29,
     "bytes": 1864734,
-    "sha256": "eadeb7e57e31e51e4a32cbd284431d4a72a3049cf80f8f3a2d73f756318d2d1e",
+    "sha256": "8453b53a172947854c885fa368b64e8c12b65772a3f034325af24e64f835d8ce",
     "features": 4898,
-    "osm_timestamp": "2026-12-08T21:21:32Z",
-    "source_sha256": "d995a18ef7afb2b2d0f5fb36f469ffa290918684de1cb987aa83e2053d2bcb0d",
+    "osm_timestamp": "2026-12-09T21:20:55Z",
+    "source_sha256": "805bba8df93ca4d59227997b48c2439a2f0e10622ea511a7e53f7985237faaa3",
     "features_by_kind": {
       "police_station": 3022,
       "police_checkpoint": 216,
@@ -35,5 +35,5 @@
       "speed_camera": 395
     }
   },
-  "refreshed_at": "2026-12-09T18:07:26.806925+00:00"
+  "refreshed_at": "2026-12-10T19:56:15.642044+00:00"
 }
