@@ -1,20 +1,20 @@
 {
   "asset": "extracted.geojson",
-  "bytes": 1864618,
-  "sha256": "bd9280b60f5ae1ee0bd12db136d479fe7c17bf39dd3f4e05bdbb8f0783207cf5",
+  "bytes": 1864259,
+  "sha256": "143029dadc071167cdc8d3dfbeba8e9cae5d3f63ebc5f991edd2e665ff6d6466",
   "source": "iraq-latest.osm.pbf",
   "source_url": "https://download.geofabrik.de/asia/iraq/index.html",
-  "osm_timestamp": "2026-12-09T21:20:55Z",
-  "source_sha256": "805bba8df93ca4d59227997b48c2439a2f0e10622ea511a7e53f7985237faaa3",
-  "source_md5": "521558def0669245ff7d9cf052cc45b4",
+  "osm_timestamp": "2026-12-10T21:21:06Z",
+  "source_sha256": "0eee29c6426ab0571404fea495a15a77762d7f27f90a33d7c1e599dad87a0301",
+  "source_md5": "9658522ed1dc820831fcd489de74e5ef",
   "published_md5_verified": true,
   "latest_snapshot_verified": true,
-  "verified_at": "2026-12-10T19:56:15+00:00",
+  "verified_at": "2026-12-11T21:07:33+00:00",
   "license": "ODbL-1.0",
   "features_by_kind": {
     "police_station": 3022,
     "police_checkpoint": 216,
-    "speed_bump": 1265,
+    "speed_bump": 1264,
     "speed_camera": 395
   },
   "invalid_geometry": 0,
@@ -22,18 +22,18 @@
   "geometry_policy": "Mapped node coordinates; midpoint for linear ways; interior representative point for mapped areas. No fabricated objects or coordinates.",
   "schema": 1,
   "display_snapshot": {
-    "revision": 29,
-    "bytes": 1864734,
-    "sha256": "8453b53a172947854c885fa368b64e8c12b65772a3f034325af24e64f835d8ce",
-    "features": 4898,
-    "osm_timestamp": "2026-12-09T21:20:55Z",
-    "source_sha256": "805bba8df93ca4d59227997b48c2439a2f0e10622ea511a7e53f7985237faaa3",
+    "revision": 30,
+    "bytes": 1864375,
+    "sha256": "666a9dffe1aadda9a5eff609a535b2021af48ff3809f725e2ed13cc47a661bcf",
+    "features": 4897,
+    "osm_timestamp": "2026-12-10T21:21:06Z",
+    "source_sha256": "0eee29c6426ab0571404fea495a15a77762d7f27f90a33d7c1e599dad87a0301",
     "features_by_kind": {
       "police_station": 3022,
       "police_checkpoint": 216,
-      "speed_bump": 1265,
+      "speed_bump": 1264,
       "speed_camera": 395
     }
   },
-  "refreshed_at": "2026-12-10T19:56:15.642044+00:00"
+  "refreshed_at": "2026-12-11T21:07:34.079821+00:00"
 }
