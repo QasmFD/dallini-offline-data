@@ -1,0 +1,27 @@
+{
+  "asset": "osm-road-conditions.geojson",
+  "bytes": 4682972,
+  "sha256": "aaa2b350b85160ea001232989517a229be1dcd9b8da5d8d853d99e4092772336",
+  "schema_version": 1,
+  "revision": 1,
+  "source": "iraq-2026-11-18.osm.pbf",
+  "source_url": "https://download.geofabrik.de/asia/iraq.html",
+  "osm_timestamp": "2026-11-18T21:21:02Z",
+  "source_sha256": "c2267d5ce0c8b324041918b23c17c1e61451ed4120ddffea666de15430a8e130",
+  "source_md5": "34590fafc2120c4f3326d6f08f6b4b1a",
+  "published_md5_verified": false,
+  "latest_snapshot_verified": false,
+  "verified_at": "2026-12-11T15:19:38+00:00",
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "total_features": 12918,
+  "features_by_kind": {
+    "closure": 1377,
+    "construction": 10075,
+    "police_checkpoint": 217,
+    "speed_bump": 1240,
+    "road_dip": 9
+  },
+  "invalid_geometry": 0,
+  "outside_iraq": 0
+}
