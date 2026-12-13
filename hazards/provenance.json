@@ -1,20 +1,20 @@
 {
   "asset": "extracted.geojson",
-  "bytes": 1864259,
-  "sha256": "d1c41a8928c3b9ff579f1a623be0c22be669f7da3b56320c98fc0616568e7161",
+  "bytes": 1870051,
+  "sha256": "201523877893e0e6c921d41b2be16365474171d630f3b0aa61080930a07cafaa",
   "source": "iraq-latest.osm.pbf",
   "source_url": "https://download.geofabrik.de/asia/iraq/index.html",
-  "osm_timestamp": "2026-12-11T21:21:20Z",
-  "source_sha256": "3303104ae0af06a3db5e4513c969ceb7f8e003f04d4157f1288edb34e9b3e222",
-  "source_md5": "0e787abdcfa77ab88e8457b545ec677f",
+  "osm_timestamp": "2026-12-12T21:21:21Z",
+  "source_sha256": "2f5d9ac5f6e867a30e945547636d7a98348776fae4022db89d1157e17cbcb957",
+  "source_md5": "48d0786ede7a65e853223726a82e1fb0",
   "published_md5_verified": true,
   "latest_snapshot_verified": true,
-  "verified_at": "2026-12-12T19:54:01+00:00",
+  "verified_at": "2026-12-13T19:19:25+00:00",
   "license": "ODbL-1.0",
   "features_by_kind": {
     "police_station": 3022,
-    "police_checkpoint": 216,
-    "speed_bump": 1264,
+    "police_checkpoint": 217,
+    "speed_bump": 1279,
     "speed_camera": 395
   },
   "invalid_geometry": 0,
@@ -22,18 +22,18 @@
   "geometry_policy": "Mapped node coordinates; midpoint for linear ways; interior representative point for mapped areas. No fabricated objects or coordinates.",
   "schema": 1,
   "display_snapshot": {
-    "revision": 31,
-    "bytes": 1864375,
-    "sha256": "03d3a527a765beeceb73d66bca3d32977d7bff2a1c281c08dd711a73d8a6003a",
-    "features": 4897,
-    "osm_timestamp": "2026-12-11T21:21:20Z",
-    "source_sha256": "3303104ae0af06a3db5e4513c969ceb7f8e003f04d4157f1288edb34e9b3e222",
+    "revision": 32,
+    "bytes": 1870167,
+    "sha256": "d218b7479c62d22d1e1207b3357a9b51cccb4dcf3dfa020906fda0c0937353cf",
+    "features": 4913,
+    "osm_timestamp": "2026-12-12T21:21:21Z",
+    "source_sha256": "2f5d9ac5f6e867a30e945547636d7a98348776fae4022db89d1157e17cbcb957",
     "features_by_kind": {
       "police_station": 3022,
-      "police_checkpoint": 216,
-      "speed_bump": 1264,
+      "police_checkpoint": 217,
+      "speed_bump": 1279,
       "speed_camera": 395
     }
   },
-  "refreshed_at": "2026-12-12T19:54:01.834840+00:00"
+  "refreshed_at": "2026-12-13T19:19:25.487286+00:00"
 }
