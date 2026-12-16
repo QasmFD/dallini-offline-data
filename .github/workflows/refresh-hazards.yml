@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - name: Verify public-data guards
@@ -29,33 +29,84 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/signs-env"
           "$RUNNER_TEMP/signs-env/bin/python" -m pip install --disable-pip-version-check -r tools/hazards-requirements.txt
-      - name: Check official source and prepare a complete validated snapshot
+      - name: Check official source and prepare validated national signs and Waze-style map features
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
-            "$RUNNER_TEMP/signs-env/bin/python" tools/refresh_hazards.py --verify-current
-          else
-            "$RUNNER_TEMP/signs-env/bin/python" tools/refresh_hazards.py
-          fi
+          "$RUNNER_TEMP/signs-env/bin/python" - <<'PY'
+          import json, os, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import refresh_hazards as rh
+          from build_native_road_hazards import build_waze_style_features
+
+          root = Path('.').resolve()
+          verify_current = os.environ.get('EVENT_NAME') == 'workflow_dispatch'
+          page = rh.fetch('index.html', 1024 * 1024).decode('utf-8')
+          timestamp = rh.page_timestamp(page)
+          expected = rh.checksum(rh.fetch('iraq-latest.osm.pbf.md5', 1024).decode('ascii'))
+
+          prov_path = root / 'hazards/provenance.json'
+          waze_path = root / 'hazards/waze-style-map-features.geojson'
+          cond_path = root / 'hazards/osm-road-conditions.json'
+          daily_path = root / 'hazards/osm-daily-incidents.json'
+          prior = json.loads(prov_path.read_text(encoding='utf-8'))
+          waze_ts = json.loads(waze_path.read_text(encoding='utf-8')).get('osm_timestamp') if waze_path.is_file() else None
+          cond_ts = json.loads(cond_path.read_text(encoding='utf-8')).get('osm_timestamp') if cond_path.is_file() else None
+          daily_ts = json.loads(daily_path.read_text(encoding='utf-8')).get('osm_timestamp') if daily_path.is_file() else None
+
+          need_download = (
+              verify_current
+              or timestamp != prior.get('osm_timestamp')
+              or expected != prior.get('source_md5')
+              or waze_ts != timestamp
+              or cond_ts != timestamp
+              or daily_ts != timestamp
+          )
+          if not need_download:
+              print(json.dumps({'changed': False, 'reason': 'official snapshot unchanged', 'osm_timestamp': timestamp}))
+              raise SystemExit(0)
+
+          with tempfile.TemporaryDirectory(prefix='dallini-signs-') as tmp:
+              pbf = Path(tmp) / 'iraq-latest.osm.pbf'
+              with pbf.open('xb') as stream:
+                  rh.fetch('iraq-latest.osm.pbf', rh.MAX_SOURCE, stream)
+              if rh.checksum(rh.fetch('iraq-latest.osm.pbf.md5', 1024).decode('ascii')) != expected:
+                  raise ValueError('Official publication changed during download; keep current data')
+              sys.argv = ['refresh_hazards.py', '--root', str(root), '--source', str(pbf)] + (['--verify-current'] if verify_current else [])
+              rh.main()
+              build_waze_style_features(pbf, waze_path, expected, timestamp)
+              rh.refresh_osm_conditions_and_daily(root, pbf, expected, timestamp)
+          PY
       - name: Verify prepared data
         run: |
           python3 tools/validate_hazards.py hazards/road-hazards.geojson
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          waze = json.loads(Path('hazards/waze-style-map-features.geojson').read_text(encoding='utf-8'))
+          assert waze['type'] == 'FeatureCollection' and len(waze['features']) > 2000
+          assert waze['osm_timestamp']
+          cond = json.loads(Path('hazards/osm-road-conditions.json').read_text(encoding='utf-8'))
+          assert cond.get('ok') is True and cond.get('osm_timestamp')
+          daily = json.loads(Path('hazards/osm-daily-incidents.json').read_text(encoding='utf-8'))
+          assert daily.get('ok') is True and daily.get('schema_version') == 1 and isinstance(daily.get('items'), list)
+          PY
           python3 -m unittest discover -s tools -p 'test_*.py'
-      - name: Publish only the two national data files
+      - name: Publish only the national hazard and extended map feature files
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- hazards/road-hazards.geojson hazards/provenance.json; then
+          if git diff --quiet -- hazards/road-hazards.geojson hazards/provenance.json hazards/waze-style-map-features.geojson hazards/waze-style-map-features.json hazards/osm-road-conditions.geojson hazards/osm-road-conditions.json hazards/osm-daily-incidents.json; then
             echo 'Official source is unchanged; no new edition published.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- hazards/road-hazards.geojson hazards/provenance.json
-          git commit -m 'data: refresh verified Iraq source signs'
+          git add -- hazards/road-hazards.geojson hazards/provenance.json hazards/waze-style-map-features.geojson hazards/waze-style-map-features.json hazards/osm-road-conditions.geojson hazards/osm-road-conditions.json hazards/osm-daily-incidents.json
+          git commit -m 'data: refresh verified Iraq source signs and Waze-style map features'
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"

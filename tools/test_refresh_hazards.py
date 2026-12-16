@@ -143,6 +143,16 @@ class RefreshTests(unittest.TestCase):
                 self.assertEqual([v4, v6], socket.getaddrinfo('download.geofabrik.de', 443))
         self.assertIs(original, socket.getaddrinfo)
 
+    def test_refresh_osm_conditions_and_daily_invokes_both_builders(self):
+        with mock.patch('build_osm_road_conditions.build', return_value={'ok': True, 'total_features': 10}) as b_cond, \
+             mock.patch('build_osm_road_conditions.build_daily_incidents', return_value={'ok': True, 'total_items': 5}) as b_daily, \
+             mock.patch.object(refresh, '_geofabrik_sequence', return_value=5000):
+            res = refresh.refresh_osm_conditions_and_daily(Path('s:/deploy/owner-map-edits'), Path('dummy.pbf'), 'abc', '2026-12-15T21:21:14Z')
+        self.assertTrue(res['ok'])
+        self.assertTrue(b_cond.called)
+        self.assertTrue(b_daily.called)
+        self.assertEqual(5000, b_daily.call_args.kwargs['geofabrik_sequence'])
+
 
 if __name__ == '__main__':
     unittest.main()

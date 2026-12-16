@@ -139,6 +139,49 @@ def prepare(raw, manifest, previous):
     return parse(encode(candidate))
 
 
+def _geofabrik_sequence():
+    """Fetch current Geofabrik updates sequenceNumber when reachable; None on network error."""
+    req = urllib.request.Request(
+        ORIGIN + 'updates/state.txt',
+        headers={'User-Agent': 'Dallini-public-map-refresh/1.0', 'Accept-Encoding': 'identity'},
+    )
+    try:
+        with ipv4_first():
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if resp.status != 200:
+                    return None
+                for line in resp.read(8192).decode('utf-8', errors='replace').splitlines():
+                    if line.startswith('sequenceNumber='):
+                        raw = line.split('=', 1)[1].strip()
+                        if raw.isdigit():
+                            return int(raw)
+    except Exception:
+        return None
+    return None
+
+
+def refresh_osm_conditions_and_daily(root, source_pbf, expected_md5, timestamp):
+    """Build osm-road-conditions.{geojson,json} and osm-daily-incidents.json atomically."""
+    from build_osm_road_conditions import build as build_conditions, build_daily_incidents
+    folder = Path(root) / 'hazards'
+    seq = _geofabrik_sequence()
+    cond_manifest = build_conditions(
+        source_pbf,
+        output=folder / 'osm-road-conditions.geojson',
+        expected_md5=expected_md5,
+        latest_timestamp=timestamp,
+    )
+    daily_manifest = build_daily_incidents(
+        source_pbf,
+        output=folder / 'osm-daily-incidents.json',
+        expected_md5=expected_md5,
+        latest_timestamp=timestamp,
+        geofabrik_sequence=seq,
+        include_osm_api=True,
+    )
+    return {'ok': True, 'osm_road_conditions': cond_manifest, 'osm_daily_incidents': daily_manifest}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
