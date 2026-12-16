@@ -1,0 +1,19 @@
+{
+  "asset": "waze-style-map-features.geojson",
+  "bytes": 1471834,
+  "sha256": "cbb035a4f748b7d86fba77ca0bb516f38769c875e07ca9e9896eb45529c4aa39",
+  "source": "iraq-5e871356f055aa709c83e9d15f1f618f.osm.pbf",
+  "osm_timestamp": "2026-12-15T21:21:14Z",
+  "generated_at": "2026-12-16T20:20:16+00:00",
+  "total_features": 4228,
+  "features_by_kind": {
+    "police_checkpoint": 216,
+    "speed_bump": 1279,
+    "level_crossing": 1496,
+    "traffic_signals": 562,
+    "speed_camera": 395,
+    "calming_island": 264,
+    "road_dip": 11,
+    "toll_booth": 5
+  }
+}
