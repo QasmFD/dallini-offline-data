@@ -1,8 +1,6 @@
 name: Refresh Iraq source signs
 
 on:
-  schedule:
-    - cron: '23 4 * * *'
   workflow_dispatch:
 
 permissions:

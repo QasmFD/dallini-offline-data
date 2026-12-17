@@ -144,8 +144,12 @@ class RefreshTests(unittest.TestCase):
         self.assertIs(original, socket.getaddrinfo)
 
     def test_refresh_osm_conditions_and_daily_invokes_both_builders(self):
-        with mock.patch('build_osm_road_conditions.build', return_value={'ok': True, 'total_features': 10}) as b_cond, \
-             mock.patch('build_osm_road_conditions.build_daily_incidents', return_value={'ok': True, 'total_items': 5}) as b_daily, \
+        import sys as _sys
+        import types as _types
+        b_cond = mock.Mock(return_value={'ok': True, 'total_features': 10})
+        b_daily = mock.Mock(return_value={'ok': True, 'total_items': 5})
+        fake_mod = _types.SimpleNamespace(build=b_cond, build_daily_incidents=b_daily)
+        with mock.patch.dict(_sys.modules, {'build_osm_road_conditions': fake_mod}), \
              mock.patch.object(refresh, '_geofabrik_sequence', return_value=5000):
             res = refresh.refresh_osm_conditions_and_daily(Path('s:/deploy/owner-map-edits'), Path('dummy.pbf'), 'abc', '2026-12-15T21:21:14Z')
         self.assertTrue(res['ok'])
