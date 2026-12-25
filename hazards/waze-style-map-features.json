@@ -1,10 +1,10 @@
 {
   "asset": "waze-style-map-features.geojson",
-  "bytes": 1480791,
-  "sha256": "52ad6b591a36b9888955f8cd9cb7501a3dd5ca3192025f21bfa27addea1e6208",
-  "source": "iraq-ff553401c549af301d5877a261ac11e6.osm.pbf",
-  "osm_timestamp": "2026-12-23T21:21:27Z",
-  "generated_at": "2026-12-24T07:58:58+00:00",
+  "bytes": 1480787,
+  "sha256": "bb9d919c996d844403cacea155026011faf0f9cb91293aebaf0791b10a5370d5",
+  "source": "iraq-691e0e221dd5cdef60193fa061812a24.osm.pbf",
+  "osm_timestamp": "2026-12-24T21:21:14Z",
+  "generated_at": "2026-12-25T03:31:53+00:00",
   "total_features": 4254,
   "features_by_kind": {
     "police_checkpoint": 216,
